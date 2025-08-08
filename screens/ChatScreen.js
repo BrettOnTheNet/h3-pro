@@ -17,7 +17,6 @@ import {
   View,
 } from 'react-native';
   
-import { sendChatMessage } from '@//api/openai';
 
 export default function ChatScreen({ isModal = false }) {
   const [messages, setMessages] = useState([
@@ -33,7 +32,7 @@ export default function ChatScreen({ isModal = false }) {
     setInput('');
     setSending(true);
     const conversation = [...messages, userMessage].map(({ role, content }) => ({ role, content }));
-    const reply = await sendChatMessage(conversation);
+    const reply = await setMessages(conversation);
     setMessages((prev) => [...prev, { id: Date.now().toString(), ...reply }]);
     setSending(false);
   };
