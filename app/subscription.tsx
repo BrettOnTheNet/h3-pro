@@ -7,11 +7,11 @@
 // - UserPreferences is the export.
 // - If component/page doesn’t exist, add to agent list but code as if it does.
 
-import ChatButton from "@/app/components/ChatButton";
-import ChatModal from "@/app/components/ChatModal";
-import colors from "@/app/constants/colors";
-import { useAuth } from "@/app/contexts/AuthContext";
-import { useUserPreferences } from "@/app/contexts/UserPreferencesContext";
+import ChatButton from "@//components/ChatButton";
+import ChatModal from "@//components/ChatModal";
+import colors from "@//constants/colors";
+import { useAuth } from "@//contexts/AuthContext";
+import { useUserPreferences } from "@//contexts/UserPreferencesContext";
 import { Redirect } from "expo-router";
 import React, { useState } from "react";
 import { Alert, StyleSheet, Text, TouchableOpacity, View } from "react-native";
@@ -37,8 +37,8 @@ export default function SubscriptionPage() {
     // TODO: Persist subscription status to Supabase when ready
   };
   // **Redirect logic**
-  if (!user) return <Redirect href="/app/(auth)/login" />;
-  if (!preferences) return <Redirect href="/app/(auth)/onboarding" />;
+  if (!user) return <Redirect href="/(auth)/login" />;
+  if (!preferences) return <Redirect href="/(auth)/onboarding" />;
 
   return (
     <View style={styles.container}>

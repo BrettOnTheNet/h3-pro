@@ -1,29 +1,22 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+// app/_layout.tsx
+// Root layout for the Expo Router application. Here we wrap the
+// navigation with our context providers so every screen can access
+// authentication and user preferences. We use a Stack navigator to
+// allow nested routes and push navigation. The header is hidden by
+// default and individual screens can opt to show their own header.
 
-import { useColorScheme } from '@/hooks/useColorScheme';
+import { AuthProvider } from "@//contexts/AuthContext";
+import { UserPreferencesProvider } from "@//contexts/UserPreferencesContext";
+import { Stack } from "expo-router";
+import React from "react";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
-
-  if (!loaded) {
-    // Async font loading only occurs in development.
-    return null;
-  }
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <AuthProvider>
+      <UserPreferencesProvider>
+        {/* Stack is optional here; Slot is what renders your route tree */}
+        <Stack screenOptions={{ headerShown: false }} />
+      </UserPreferencesProvider>
+    </AuthProvider>
   );
 }

@@ -11,11 +11,11 @@
 
 // app/(tabs)/admin.tsx
 
-import { useAuth } from "@/app//contexts/AuthContext";
-import ChatButton from "@/app/components/ChatButton";
-import ChatModal from "@/app/components/ChatModal";
-import colors from "@/app/constants/colors";
-import { useUserPreferences } from "@/app/contexts/UserPreferencesContext";
+import { useAuth } from "@///contexts/AuthContext";
+import ChatButton from "@//components/ChatButton";
+import ChatModal from "@//components/ChatModal";
+import colors from "@//constants/colors";
+import { useUserPreferences } from "@//contexts/UserPreferencesContext";
 import { Redirect } from "expo-router";
 import React, { useState } from "react";
 import {
@@ -63,13 +63,13 @@ export default function AdminPage() {
   const { preferences } = useUserPreferences();
   const [chatOpen, setChatOpen] = useState(false);
 
-  if (!user) return <Redirect href="/app/(auth)/login" />;
-  if (!preferences) return <Redirect href="/app/(auth)/onboarding" />;
+  if (!user) return <Redirect href="/(auth)/login" />;
+  if (!preferences) return <Redirect href="/(auth)/onboarding" />;
   const isAdmin =
     user.role === "admin" ||
     (user.user_metadata && user.user_metadata.is_admin);
 
-  if (!isAdmin) return <Redirect href="/app/(tabs)" />;
+  if (!isAdmin) return <Redirect href="/(tabs)" />;
 
   // TODO: Replace mock stats with Supabase queries
   const totalUsers = MOCK_USERS.length;
